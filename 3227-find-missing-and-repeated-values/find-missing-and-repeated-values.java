@@ -1,41 +1,21 @@
 class Solution {
     public int[] findMissingAndRepeatedValues(int[][] grid) {
-        ArrayList<Integer>ans=new ArrayList<>();
-        for(int i[]:grid){
-            for(int j:i){
-                ans.add(j);
+        Map<Integer,Integer>map=new HashMap<>();
+        int ans[]=new int[2];
+        int n=grid.length;
+        for(int i=0;i<grid.length;i++){
+            for(int j=0;j<grid[0].length;j++){
+                map.put(grid[i][j],map.getOrDefault(grid[i][j],0)+1);
             }
         }
-         // Size of the array
-        long n = ans.size();
 
-        // Sum of first n natural numbers
-        long SN = (n * (n + 1)) / 2;
-
-        // Sum of squares of first n natural numbers
-        long S2N = (n * (n + 1) * (2 * n + 1)) / 6;
-
-        // Calculate actual sum (S) and sum of squares (S2) of array elements
-        long S = 0, S2 = 0;
-        for (int i = 0; i < n; i++) {
-            S += ans.get(i);
-            S2 += (long) ans.get(i) * (long) ans.get(i);
+        for(int i=1;i<=n*n;i++){
+            if(!map.containsKey(i)){
+                ans[1]=i;
+            }else if(map.get(i)==2){
+                ans[0]=i;
+            }
         }
-
-        // Compute the difference values
-        long val1 = S - SN; // X - Y
-
-        // S2 - S2n = X^2 - Y^2
-        long val2 = S2 - S2N;
-
-        // Calculate X + Y
-        val2 = val2 / val1;
-
-        // Calculate X and Y
-        long x = (val1 + val2) / 2; // repeating
-        long y = x - val1;          // missing
-
-        return new int[]{(int) x, (int) y};
+        return ans;
     }
 }
-    
