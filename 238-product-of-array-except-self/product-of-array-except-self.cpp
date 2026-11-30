@@ -1,7 +1,7 @@
 class Solution {
 public:
     vector<int> productExceptSelf(vector<int>& nums) {
-        int p=1;
+        
         int n=nums.size();
         vector<int>ans(n);
         ans[0]=1;
@@ -17,3 +17,5 @@ public:
         return ans;
     }
 };
+//tc=o(n)
+//sc=o(N)
