@@ -1,22 +1,16 @@
 class Solution {
 public:
     bool canConstruct(string ransomNote, string magazine) {
-        unordered_map<char,int>mp;
+        int hash[26]={};
         for(int i=0;i<magazine.length();i++){
-            mp[magazine[i]]++;
+            hash[magazine[i]-'a']++;
         }
+
         for(int i=0;i<ransomNote.length();i++){
-            if(mp.find(ransomNote[i])==mp.end()){
+            if(hash[ransomNote[i]-'a']==0){
                 return false;
             }
-           if(mp.find(ransomNote[i])!=mp.end()){
-            int freq=mp[ransomNote[i]];
-            if(freq==1){
-                mp.erase(ransomNote[i]);
-            }else{
-                mp[ransomNote[i]]--;
-            }
-           } 
+            hash[ransomNote[i]-'a']--;
         }
         return true;
     }
