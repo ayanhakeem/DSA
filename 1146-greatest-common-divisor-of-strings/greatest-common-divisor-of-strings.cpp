@@ -10,7 +10,7 @@ public:
         }
         int gcd=gcdlen(str1.length(),str2.length());
 
-        return str2.substr(0,gcd);
+        return str1.substr(0,gcd);
 
     }
 };
